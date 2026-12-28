@@ -13,7 +13,7 @@ export class StoreSettingsService {
   }
 
   formatPrice(amount: number): string {
-    return `${this.settings.currency} ${amount.toFixed(2)}`;
+    return `${amount.toFixed(2)}`;
   }
 
   isLowStock(stock: number): boolean {

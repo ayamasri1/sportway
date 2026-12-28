@@ -1,0 +1,86 @@
+<article class="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card shadow-card transition-shadow hover:shadow-lift">
+  <!-- Product image -->
+  <a
+    [routerLink]="['/product', product().slug]"
+    class="flex h-full flex-col"
+  >
+    <div class="relative aspect-square w-full overflow-hidden bg-ink/5">
+        @if (imageUrl(); as imgSrc) {
+            <img
+                [src]="imgSrc"
+                [alt]="product().name"
+                loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+        } @else {
+        <div class="steel-sheen flex h-full w-full flex-col items-center justify-center p-4 text-center">
+            <span class="display-heading text-lg tracking-wider text-ink/50">Sports Way</span>
+            <span class="mt-1 text-xs font-medium text-ink/40">Image coming soon</span>
+        </div>
+        }
+
+        <!-- Status badges -->
+        <div class="absolute left-3 top-3 flex flex-col items-start gap-1.5">
+            @if (discountPercent(); as pct) {
+            <span class="rounded-sm bg-primary px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-primary-foreground">
+                -{{ pct }}%
+            </span>
+            }
+            @if (isNew()) {
+            <span class="rounded-sm bg-ink px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-ink-foreground">
+                New
+            </span>
+            }
+            @if (isLowStock()) {
+                <span class="rounded-sm bg-ink px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-ink-foreground">
+                Only {{ totalStock() }} left
+                </span>
+            }
+        </div>
+    </div>
+
+    <!-- Details -->
+    <div class="flex flex-1 flex-col p-4">
+        <div class="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+            <span class="truncate uppercase tracking-wider">
+            {{ product().brand }}
+            </span>
+        </div>
+
+        <div
+        class="font-display uppercase mt-1.5 line-clamp-2 text-base font-semibold leading-snug text-foreground transition-colors"
+        >
+        {{ product().name }}
+        </div>
+
+        <!-- Price -->
+        <div class="mt-2 flex flex-wrap items-baseline gap-2">
+            <span class="text-base font-bold text-foreground"> 
+                {{ formattedPrice() | currency }} 
+            </span>
+            @if (isOnSale()) {
+                <span class="text-sm text-muted-foreground line-through">
+                {{ formattedOriginalPrice() | currency }}
+                </span>
+            }
+        </div>
+
+        <!-- Variant Colors -->
+        <div class="mt-2 flex items-center gap-1">
+            @for (variantColor of variantColors(); track variantColor) {
+                <span
+                class="h-4 w-4 rounded-full border border-border"
+                [style.background-color]="variantColor"
+                ></span>
+            }
+        </div>
+
+        <!-- Action button -->
+        <div class="mt-1">
+            <span class="text-xs font-semibold tracking-wider text-primary">
+            View Product
+            </span>
+        </div>
+    </div>
+    </a>
+</article>

@@ -43,7 +43,7 @@ export interface ProductImage{
     sort_order: number
 }
 
-// Optional helper for UI pages that oad a product with its related rows
+// Optional helper for UI pages that load a product with its related rows
 
 export interface ProductWithDetails extends Product{
     category?: Category;
