@@ -1,0 +1,97 @@
+<footer class="border-t border-white/10 bg-ink text-ink-foreground">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+    <!-- Brand -->
+    <div>
+      <a routerLink="/" aria-label="Sports Way Home" class="inline-flex items-center">
+        <img src="/images/sportway-logo.jpeg" alt="Sports Way" class="h-11 w-auto object-contain mix-blend-lighten" />
+      </a>
+      <p class="mt-4 max-w-xs text-sm leading-relaxed text-steel">
+        Sportswear and sports gear built for training, matches and everything in between.
+      </p>
+      @if (whatsappHref) {
+        <a
+          [href]="whatsappHref"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat with us on WhatsApp"
+          class="mt-5 inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-ink-foreground transition-colors hover:border-primary hover:text-primary"
+        >
+          <!-- Chat Icon-->
+        </a>
+      }
+    </div>
+
+    <!-- Shop -->
+    <div>
+      <h3 class="display-heading text-base tracking-wider text-steel">Shop</h3>
+      <ul class="mt-4 space-y-2.5 text-sm text-ink-foreground/90">
+        <li>
+          <a routerLink="/shop" class="transition-colors hover:text-primary">All products</a>
+        </li>
+        <li>
+          <a
+            routerLink="/shop"
+            [queryParams]="{ new: 'true' }"
+            class="transition-colors hover:text-primary"
+          >
+            New collection
+          </a>
+        </li>
+        <li>
+          <a
+            routerLink="/shop"
+            [queryParams]="{ sale: 'true' }"
+            class="transition-colors hover:text-primary"
+          >
+            Sale
+          </a>
+        </li>
+        <li>
+          <a routerLink="/cart" class="transition-colors hover:text-primary">Cart</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Categories -->
+    <div>
+      <h3 class="display-heading text-base tracking-wider text-steel">Categories</h3>
+      <ul class="mt-4 space-y-2.5 text-sm text-ink-foreground/90">
+        @for (category of categories; track category.id) {
+          <li>
+            <a
+              [routerLink]="['/category', category.slug]"
+              class="transition-colors hover:text-primary"
+            >
+              {{ category.name }}
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <!-- Customer Service -->
+    <div>
+      <h3 class="display-heading text-base tracking-wider text-steel">Customer Service</h3>
+      <ul class="mt-4 space-y-2.5 text-sm text-ink-foreground/90">
+        @if (whatsappHref) {
+          <li>
+            <a
+              [href]="whatsappHref"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="transition-colors hover:text-primary"
+            >
+              Chat with us on WhatsApp
+            </a>
+          </li>
+        }
+        <li>Cash on Delivery</li>
+        <li>Whish Money Transfer</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10 px-4 py-5 text-center text-xs text-steel">
+    © {{ currentYear }} Sports Way. All rights reserved.
+  </div>
+</footer>

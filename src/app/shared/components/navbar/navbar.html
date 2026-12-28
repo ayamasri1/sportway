@@ -1,0 +1,134 @@
+<header class="sticky top-0 z-50 w-full">
+    @if (settings.promo_banner_active && settings.promo_banner_text) {
+        <div class="bg-primary px-4 py-2 text-center text-xs font-semibold uppercase tracking-wider text-primary-foreground">
+        {{ settings.promo_banner_text }}
+        </div>
+    }
+
+    <nav class ="border-b border-white/10 bg-ink text-ink-foreground">
+        <div class ="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+            <!--SPORTWAY LOGO-->
+            <a routerLink="/" (click)="closeMobileMenu()" aria-label="Sportway Home" class="flex shrink-0 items-center">
+                <img src="/images/sportway-logo.jpeg" alt="Sportway Logo" class="h-10 w-auto object-contain mix-blend-lighten" />
+            </a>
+            
+            <!--Desktop Navigation-->
+            <div class="hidden items-center gap-6 lg:flex">
+                <a 
+                routerLink="/shop" 
+                routerLinkActive="text-primary"
+                [routerLinkActiveOptions]="{ exact: true }" 
+                class="text-sm font-medium uppercase tracking-wider transition-colors hover:text-primary"
+                >
+                All
+                </a>
+                @for (category of navbarCategories; track category.id){
+                    <a
+                    [routerLink]="['/category', category.slug]"
+                    routerLinkActive="text-primary"
+                    class="text-sm font-semibold uppercase tracking-wider transition-colors hover:text-primary"
+                    >
+                    {{ category.name }}
+                    </a>
+                }
+                <a 
+                routerLink="/shop"
+                [queryParams]="{ sale: 'true'}" 
+                routerLinkActive="text-primary underline underline-offset-4" 
+                class="text-sm font-semibold uppercase tracking-wider transition-colors text-primary hover:text-primary"
+                >
+                Sale
+                </a>
+            </div>
+            
+            <!-- Right Actions-->
+            <div class="flex items-center gap-3">
+                <form (submit)="onSearch($event, desktopSearch.value)" class="hidden lg:block">
+                    <input
+                    #desktopSearch
+                    type="search"
+                    placeholder="Search"
+                    aria-label="Search products"
+                    class="h-9 w-48 rounded-md border border-white/20 bg-white/5 px-3 text-sm text-ink-foreground placeholder:text-steel/70 focus:border-white/40 focus:outline-none"
+                    />
+                </form>
+
+                <a
+                routerLink="/cart"
+                (click)="closeMobileMenu()"
+                aria-label="Shopping cart"
+                class="relative flex h-9 w-9 items-center justify-center rounded-md text-ink-foreground transition-colors hover:bg-white/10 hover:text-primary"
+                >
+                <!-- Shopping Cart Icon-->
+                @if (cart.itemCount() > 0) {
+                    <span
+                    class="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-bold text-primary-foreground"
+                    >
+                    {{ cart.itemCount() }}
+                    </span>
+                }
+                </a>
+
+                <button
+                type="button"
+                (click)="toggleMobileMenu()"
+                aria-label="Toggle navigation menu"
+                class="inline-flex items-center justify-center rounded-md p-2 text-ink-foreground transition-colors hover:bg-white/10 lg:hidden"
+                >
+                    @if (mobileMenuOpen()) {
+                        <!-- X icon-->
+                    } @else {
+                        <!-- Hamburger icon-->
+                    }
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile / tablet menu -->
+        @if (mobileMenuOpen()) {
+            <div class="border-t border-white/10 bg-ink px-4 py-4 lg:hidden">
+                <form (submit)="onSearch($event, mobileSearch.value)" class="mb-4">
+                    <input
+                    #mobileSearch
+                    type="search"
+                    placeholder="Search"
+                    aria-label="Search products"
+                    class="h-10 w-full rounded-md border border-white/20 bg-white/5 px-3 text-sm text-ink-foreground placeholder:text-steel/70 focus:border-white/40 focus:outline-none"
+                    />
+                </form>
+
+                <div class="flex flex-col gap-3">
+                    <a
+                    routerLink="/shop"
+                    (click)="closeMobileMenu()"
+                    routerLinkActive="text-primary"
+                    [routerLinkActiveOptions]="{ exact: true }"
+                    class="text-sm font-semibold uppercase tracking-wider transition-colors hover:text-primary"
+                    >
+                    All
+                    </a>
+                    @for (category of navbarCategories; track category.id) {
+                        <a
+                        [routerLink]="['/category', category.slug]"
+                        (click)="closeMobileMenu()"
+                        routerLinkActive="text-primary"
+                        class="text-sm font-semibold uppercase tracking-wider transition-colors hover:text-primary"
+                        >
+                        {{ category.name }}
+                        </a>
+                    }
+                    <a
+                    routerLink="/shop"
+                    [queryParams]="{ sale: 'true' }"
+                    (click)="closeMobileMenu()"
+                    routerLinkActive="underline underline-offset-4"
+                    [routerLinkActiveOptions]="{ exact: true }"
+                    class="text-sm font-semibold uppercase tracking-wider text-primary transition-opacity hover:opacity-80"
+                    >
+                    Sale
+                    </a>
+                </div>
+            </div>
+        }
+    </nav>
+</header>
