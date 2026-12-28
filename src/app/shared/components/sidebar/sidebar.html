@@ -1,0 +1,74 @@
+<!--Backdrop-->
+<div
+  (click)="close.emit()"
+  [class.opacity-100]="isOpen()"
+  [class.pointer-events-auto]="isOpen()"
+  [class.opacity-0]="!isOpen()"
+  [class.pointer-events-none]="!isOpen()"
+  class="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs transition-opacity duration-300 lg:hidden"
+></div>
+
+<!--Right Slide-Over Drawer-->
+<aside [class.translate-x-0]="isOpen()" [class.translate-x-full]="!isOpen()" class="fixed inset-y-0 right-0 z-50 w-[40%] min-w-[260px] overflow-y-auto border-l border-white/10 bg-ink px-4 py-4 shadow-2xl transition-transform duration-300 ease-in-out lg:hidden">
+    <div class = "flex items-center justify-between">
+        <span class="font-display text-xl font-semibold uppercase tracking-wider">
+        Shop
+        </span>
+
+        <button type="button" (click)="close.emit()" aria-label="Close menu" class="rounded-md p-1 text-steel/70 hover:text-white">
+        ✕
+        </button>
+    </div>
+
+    <form (submit)="onSearch($event, mobileSearch.value)" class="mt-2 mb-4">
+        <input
+        #mobileSearch
+        type="search"
+        placeholder="Search products"
+        aria-label="Search products"
+        class="h-10 w-full rounded-md border border-white/20 bg-white/5 px-3 text-sm text-ink-foreground placeholder:text-steel/70 focus:border-white/40 focus:outline-none"
+        />
+    </form>
+
+    <div class="flex flex-col gap-3">
+        <a
+        routerLink="/shop"
+        (click)="close.emit()"
+        routerLinkActive="text-primary"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="text-sm font-semibold uppercase tracking-wider transition-colors hover:text-primary"
+        >
+        All Products
+        </a>
+        @for (category of categories(); track category.id) {
+            <a
+            [routerLink]="['/category', category.slug]"
+            (click)="close.emit()"
+            routerLinkActive="text-primary"
+            class="text-sm font-semibold uppercase tracking-wider transition-colors hover:text-primary"
+            >
+            {{ category.name }}
+            </a>
+            @for (subcategory of catalog.getSubcategories(category.id); track subcategory.id){
+                <a
+                [routerLink]="['/category', category.slug , 'subcategory' , subcategory.slug]"
+                (click)="close.emit()"
+                routerLinkActive="text-primary"
+                class="ml-3 text-muted-foreground text-sm tracking-wider transition-colors hover:text-primary"
+                >
+                {{ subcategory.name }}
+                </a>
+            }
+        }
+        <a
+        routerLink="/shop"
+        [queryParams]="{ sale: 'true' }"
+        (click)="close.emit()"
+        routerLinkActive="underline underline-offset-4"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="text-sm font-semibold uppercase tracking-wider text-primary transition-opacity hover:opacity-80"
+        >
+        Sale
+        </a>
+    </div>
+</aside>

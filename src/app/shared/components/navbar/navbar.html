@@ -43,7 +43,7 @@
             
             <!-- Right Actions-->
             <div class="flex items-center gap-3">
-                <form (submit)="onSearch($event, desktopSearch.value)" class="hidden lg:block">
+                <form (submit)="onSearch(desktopSearch.value, $event)" class="hidden lg:block">
                     <input
                     #desktopSearch
                     type="search"
@@ -100,50 +100,10 @@
         </div>
 
         <!-- Mobile / tablet menu -->
-        @if (mobileMenuOpen()) {
-            <div class="border-t border-white/10 bg-ink px-4 py-4 lg:hidden">
-                <form (submit)="onSearch($event, mobileSearch.value)" class="mb-4">
-                    <input
-                    #mobileSearch
-                    type="search"
-                    placeholder="Search"
-                    aria-label="Search products"
-                    class="h-10 w-full rounded-md border border-white/20 bg-white/5 px-3 text-sm text-ink-foreground placeholder:text-steel/70 focus:border-white/40 focus:outline-none"
-                    />
-                </form>
-
-                <div class="flex flex-col gap-3">
-                    <a
-                    routerLink="/shop"
-                    (click)="closeMobileMenu()"
-                    routerLinkActive="text-primary"
-                    [routerLinkActiveOptions]="{ exact: true }"
-                    class="text-sm font-semibold uppercase tracking-wider transition-colors hover:text-primary"
-                    >
-                    All
-                    </a>
-                    @for (category of navbarCategories; track category.id) {
-                        <a
-                        [routerLink]="['/category', category.slug]"
-                        (click)="closeMobileMenu()"
-                        routerLinkActive="text-primary"
-                        class="text-sm font-semibold uppercase tracking-wider transition-colors hover:text-primary"
-                        >
-                        {{ category.name }}
-                        </a>
-                    }
-                    <a
-                    routerLink="/shop"
-                    [queryParams]="{ sale: 'true' }"
-                    (click)="closeMobileMenu()"
-                    routerLinkActive="underline underline-offset-4"
-                    [routerLinkActiveOptions]="{ exact: true }"
-                    class="text-sm font-semibold uppercase tracking-wider text-primary transition-opacity hover:opacity-80"
-                    >
-                    Sale
-                    </a>
-                </div>
-            </div>
-        }
+        <app-sidebar 
+        [isOpen]="mobileMenuOpen()"
+        [categories]="navbarCategories"
+        (close)="mobileMenuOpen.set(false)"
+        (search)="onSearch($event)"></app-sidebar>
     </nav>
 </header>
