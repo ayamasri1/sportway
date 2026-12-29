@@ -1,10 +1,224 @@
-<section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-  <h2 class="display-heading mb-6 text-2xl tracking-wide text-foreground">
-    Product Card Preview
-  </h2>
-  <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
-    @for (product of products; track product.id) {
-      <app-product-card [product]="product" />
+<!-- Hero -->
+<section
+  class="relative overflow-hidden bg-ink text-ink-foreground bg-cover bg-center"
+  style="background-image: url('/images/hero-image.jpg');"
+>
+  <!-- Gradient Overlay (dark on left/bottom) -->
+  <div class="absolute inset-0 bg-gradient-to-r from-black/100 via-black/80 to-black/60"></div>
+
+  <!-- Content (relative + z-10 keeps it above the overlay) -->
+  <div class="relative z-10 max-w-7xl px-4 py-16 sm:px-6 sm:pt-24 sm:pb-24 lg:px-8">
+    <span class="inline-block text-xs uppercase font-bold tracking-widest text-primary">
+      Sportswear  ·  Footwear  ·  Gear
+    </span>
+
+    <h1 class="display-heading mt-5 max-w-3xl text-4xl leading-none tracking-wide sm:text-6xl lg:text-7xl">
+      Gear built for the way you train
+    </h1>
+
+    <p class="mt-5 max-w-xl text-base leading-relaxed text-steel sm:text-lg">
+      Kit for training, matches and everyday movement. Simple ordering, local delivery, pay cash on delivery or by Whish.
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        routerLink="/shop"
+        class="rounded-md bg-primary px-8 py-3 text-md tracking-wider text-primary-foreground shadow-lift transition-opacity hover:opacity-90"
+      >
+        Shop Now ➔
+      </a>
+      <a
+        routerLink="/shop"
+        [queryParams]="{ new: 'true' }"
+        class="rounded-md border border-white/25 bg-white/5 px-6 py-3 text-md text-center tracking-wider text-ink-foreground transition-colors hover:border-primary hover:text-primary"
+      >
+        New Collection
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Store highlights bar -->
+<section class="border-b bg-secondary">
+  <div class="grid max-w-7xl grid-cols-1 px-4 py-3 sm:grid-cols-3 sm:divide-y-0 sm:px-6 lg:px-8">
+    <div class="py-3 flex gap-2 content-center sm:px-4">
+      <svg xmlns="http://w3.org" class="h-4 w-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+        <path d="M15 18H9" />
+        <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+        <circle cx="17" cy="18" r="2" />
+        <circle cx="7" cy="18" r="2" />
+      </svg>
+      <p class="text-xs font-bold uppercase tracking-wider text-foreground">Fast Local Delivery</p>
+    </div>
+    <div class="py-3 flex gap-2 content-center sm:px-4">
+      <svg xmlns="http://w3.org" class="h-4 w-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+        <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+      </svg>
+      <p class="text-xs font-bold uppercase tracking-wider text-foreground">Cash on Delivery or Whish</p>
+    </div>
+    <div class="py-3 flex gap-2 content-center sm:px-4">
+      <svg xmlns="http://w3.org" class="h-4 w-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+      <p class="text-xs font-bold uppercase tracking-wider text-foreground">Authentic products only</p>
+    </div>
+  </div>
+</section>
+
+<!-- Shop by Category -->
+@if (categories.length > 0) {
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="mb-8 flex items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-primary">Browse</p>
+        <h2 class="display-heading mt-1 text-3xl tracking-wide text-foreground sm:text-4xl">
+          Shop by Category
+        </h2>
+      </div>
+      <a
+        routerLink="/shop"
+        class="shrink-0 text-xs font-semibold uppercase tracking-wider text-foreground transition-colors hover:text-primary"
+      >
+        View All
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      @for (category of categories; track category.id) {
+        <a
+          [routerLink]="['/category', category.slug]"
+          class="group relative flex aspect-[21/9] items-end overflow-hidden rounded-lg border border-border bg-ink shadow-card transition-shadow hover:shadow-lift"
+        >
+          @if (category.image_url; as imgUrl) {
+            <img
+              [src]="imgUrl"
+              [alt]="category.name"
+              loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-ink/50 transition-colors group-hover:bg-ink/40"></div>
+          } @else {
+            <div class="steel-sheen absolute inset-0 opacity-100"></div>
+          }
+
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/80 to-transparent"></div>
+
+          <div class="relative z-10 w-full px-3 py-1">
+            <h3 class="display-heading font-sans text-sm tracking-wide text-ink-foreground">
+              {{ category.name }}
+            </h3>
+          </div>
+        </a>
+      }
+    </div>
+  </section>
+}
+
+<!-- Featured Gear -->
+@if (featuredProducts.length > 0) {
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="mb-8 flex items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-primary">Top Picks</p>
+        <h2 class="display-heading mt-1 text-3xl tracking-wide text-foreground sm:text-4xl">
+          Best Sellers
+        </h2>
+      </div>
+      <a
+        routerLink="/shop"
+        class="shrink-0 text-xs font-semibold uppercase tracking-wider text-foreground transition-colors hover:text-primary"
+      >
+        View all →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+      @for (product of featuredProducts; track product.id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+  </section>
+}
+
+<!-- New Collection -->
+@if (newCollectionProducts.length > 0) {
+  <section class="border-border bg-card">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="mb-8 flex items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-primary">Just Dropped</p>
+          <h2 class="display-heading mt-1 text-3xl tracking-wide text-foreground sm:text-4xl">
+            New Collection
+          </h2>
+        </div>
+        <a
+          routerLink="/shop"
+          [queryParams]="{ new: 'true' }"
+          class="shrink-0 text-xs font-semibold uppercase tracking-wider text-foreground transition-colors hover:text-primary"
+        >
+          Shop new →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+        @for (product of newCollectionProducts; track product.id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    </div>
+  </section>
+}
+
+<!-- On Sale -->
+@if (saleProducts.length > 0) {
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="mb-8 flex items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-primary">Limited Offers</p>
+        <h2 class="display-heading mt-1 text-3xl tracking-wide text-foreground sm:text-4xl">
+          On Sale Now
+        </h2>
+      </div>
+      <a
+        routerLink="/shop"
+        [queryParams]="{ sale: 'true' }"
+        class="shrink-0 text-xs font-semibold uppercase tracking-wider text-primary transition-opacity hover:opacity-80"
+      >
+        Shop sale →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+      @for (product of saleProducts; track product.id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+  </section>
+}
+
+<!-- Support / Order CTA -->
+<section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+  <div class="flex flex-col gap-6 items-start justify-between rounded-lg bg-ink px-6 py-10 text-ink-foreground shadow-card sm:px-10 md:flex-row md:items-center">
+    <div>
+      <h2 class="display-heading text-3xl tracking-wide">
+        Need Help Choosing a Size or Item?
+      </h2>
+      <p class="mt-2 max-w-xl text-sm text-steel">
+        Message our team directly on WhatsApp for sizing guidance, stock checks, or order support.
+      </p>
+    </div>
+    @if (whatsappHref) {
+      <a
+        [href]="whatsappHref"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-md bg-primary px-5 py-2.5 text-xs text-nowrap font-semibold uppercase tracking-wider text-primary-foreground transition-opacity hover:opacity-90"
+      >
+        Chat on WhatsApp
+      </a>
     }
   </div>
 </section>
